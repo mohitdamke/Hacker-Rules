@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YOU ARE HACKED NOW WELCOME TO ATTACKERS PAGE</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    background: black;
+    color: #00ff00;
+    font-family: 'Share Tech Mono', monospace;
+    overflow: hidden;
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+.container {
+    text-align: center;
+    padding-top: 15%;
+}
+
+h1 {
+    font-size: 3rem;
+    color: red;
+    text-shadow: 0 0 20px red;
+    animation: flicker 1.5s infinite;
+}
+
+p {
+    font-size: 1.2rem;
+    margin-top: 20px;
+    color: #00ff00;
+}
+
+.glitch {
+    position: relative;
+    animation: glitch 1s infinite;
+}
+
+@keyframes flicker {
+    0% { opacity: 1; }
+    50% { opacity: 0.6; }
+    100% { opacity: 1; }
+}
+
+@keyframes glitch {
+    0% { text-shadow: 2px 2px red; }
+    25% { text-shadow: -2px -2px blue; }
+    50% { text-shadow: 2px -2px purple; }
+    75% { text-shadow: -2px 2px cyan; }
+    100% { text-shadow: 2px 2px red; }
+}
+
+.warning-box {
+    margin: 40px auto;
+    padding: 20px;
+    border: 1px solid #00ff00;
+    width: 80%;
+    max-width: 600px;
+    background: rgba(0,0,0,0.8);
+    box-shadow: 0 0 20px #00ff00;
+}
+
+.footer {
+    position: fixed;
+    bottom: 10px;
+    width: 100%;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #555;
+}
+</style>
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="container">
+    <h1 class="glitch">SYSTEM BREACH: REAL ATTACK</h1>
+
+    <div class="warning-box">
+        <p>Your passwords are mine.</p>
+        <p>Your all the details are been collected.</p>
+        <p>Your account balance is been deducted.</p>
+        <p>You are been hacked</p>
+    </div>
+
+    <p>This is a attackers page you are been hacked.</p>
+</div>
+
+<div class="footer">
+    DONT TRY TO FOOL US
+</div>
+
+<script>
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+canvas.height = window.innerHeight;
+canvas.width = window.innerWidth;
+
+const letters = "01";
+const fontSize = 14;
+const columns = canvas.width / fontSize;
+const drops = [];
+
+for (let x = 0; x < columns; x++)
+    drops[x] = 1;
+
+function draw() {
+    ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "#0F0";
+    ctx.font = fontSize + "px monospace";
+
+    for (let i = 0; i < drops.length; i++) {
+        const text = letters.charAt(Math.floor(Math.random() * letters.length));
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975)
+            drops[i] = 0;
+
+        drops[i]++;
+    }
+}
+
+setInterval(draw, 33);
+</script>
+
+</body>
+</html>
